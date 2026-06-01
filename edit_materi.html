@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Materi - MATHLY</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #6fc7f3, #b56af3);
+      color: white;
+      padding: 24px 18px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.25);
+      font-weight: bold;
+    }
+
+    .content {
+      flex: 1;
+      padding: 28px;
+    }
+
+    .topbar,
+    .card-box {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar {
+      margin-bottom: 24px;
+    }
+
+    .card-box {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #26364a;
+    }
+
+    .table th {
+      white-space: nowrap;
+    }
+
+    .table td {
+      vertical-align: middle;
+    }
+
+    .btn-edit {
+      background: #ffc107;
+      color: #111;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .btn-delete {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-edit:hover { background: #e0a800; }
+    .btn-delete:hover { background: #bb2d3b; }
+
+    #formMateriCard { display: none; }
+    #loadingMsg { color: #888; font-style: italic; }
+
+    .kode-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #1d4ed8;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contoh-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .hint-box {
+      background: #f8fafc;
+      border: 1px solid #dbe4ef;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .example-card {
+      border: 1px solid #dbe4ef;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .fraction-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fraction-input input {
+      text-align: center;
+    }
+
+    .fraction-sep {
+      font-weight: 700;
+      color: #475569;
+    }
+
+    @media (max-width: 768px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .content { padding: 18px; }
+      .form-control.w-25 { width: 100% !important; }
+      .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 12px;
+      }
+      .example-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">📐 MATHLY</div>
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="data_siswa.html">👥 Data Siswa</a>
+      <a href="nilai_siswa.html">📊 Nilai Siswa</a>
+      <a href="kelola_soal.html">📚 Kelola Soal</a>
+      <a href="edit_materi.html" class="active">📖 Edit Materi</a>
+      <a href="#" id="sidebarLogout">🚪 Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <h3 class="mb-1">Edit Materi</h3>
+        <p class="text-muted mb-0">
+        </p>
+      </div>
+
+      <div id="alertContainer" class="mb-3" style="display:none;"></div>
+
+      <div class="card-box">
+        <button class="btn btn-outline-primary" type="button" id="btnSinkronMateri">
+          🔄 Sinkronkan Materi Default
+        </button>
+        <p class="text-muted mb-0 mt-3">
+        </p>
+      </div>
+
+      <div class="card-box" id="formMateriCard">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0" id="formTitle">📤 Tambah Materi Baru</h5>
+          <button class="btn btn-outline-secondary btn-sm" type="button" id="btnTutupForm">Tutup</button>
+        </div>
+
+        <input type="hidden" id="materiId">
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="kodeMateri">Kode Materi</label>
+            <select class="form-control" id="kodeMateri">
+              <option value="">-- Pilih Kode --</option>
+              <option value="perkalian">perkalian</option>
+              <option value="pembagian">pembagian</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label" for="judulMateri">Judul</label>
+            <input type="text" class="form-control" id="judulMateri" placeholder="Contoh: Perkalian Pecahan">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label" for="jenisMateri">Jenis</label>
+            <select class="form-control" id="jenisMateri">
+              <option value="">-- Pilih Jenis --</option>
+              <option value="perkalian">Perkalian</option>
+              <option value="pembagian">Pembagian</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3 mt-3">
+          <label class="form-label" for="ringkasanMateri">Ringkasan Materi</label>
+          <textarea class="form-control" id="ringkasanMateri" rows="3" placeholder="Tulis penjelasan singkat materi..."></textarea>
+        </div>
+
+        <div class="hint-box mb-3">
+          Empat contoh materi tetap dibagi menjadi 2 contoh perkalian dan 2 contoh pembagian. Angka contoh dapat diedit dari form di bawah.
+        </div>
+
+        <div class="example-grid mb-3">
+          <div class="example-card">
+            <h6 class="fw-bold">Contoh 1</h6>
+            <input type="text" class="form-control mb-2" id="ex1Label" placeholder="Label, contoh: Soal 1">
+            <div class="row g-2">
+              <div class="col-5 fraction-input">
+                <input type="number" class="form-control" id="ex1P1" placeholder="P1">
+                <span class="fraction-sep">/</span>
+                <input type="number" class="form-control" id="ex1Q1" placeholder="Q1">
+              </div>
+              <div class="col-2">
+                <input type="text" class="form-control text-center" id="ex1Op" placeholder="×">
+              </div>
+              <div class="col-5 fraction-input">
+                <input type="number" class="form-control" id="ex1P2" placeholder="P2">
+                <span class="fraction-sep">/</span>
+                <input type="number" class="form-control" id="ex1Q2" placeholder="Q2">
+              </div>
+            </div>
+            <textarea class="form-control mt-2" id="ex1Catatan" rows="2" placeholder="Catatan/cara singkat"></textarea>
+          </div>
+
+          <div class="example-card">
+            <h6 class="fw-bold">Contoh 2</h6>
+            <input type="text" class="form-control mb-2" id="ex2Label" placeholder="Label, contoh: Soal 2">
+            <div class="row g-2">
+              <div class="col-5 fraction-input">
+                <input type="number" class="form-control" id="ex2P1" placeholder="P1">
+                <span class="fraction-sep">/</span>
+                <input type="number" class="form-control" id="ex2Q1" placeholder="Q1">
+              </div>
+              <div class="col-2">
+                <input type="text" class="form-control text-center" id="ex2Op" placeholder="×">
+              </div>
+              <div class="col-5 fraction-input">
+                <input type="number" class="form-control" id="ex2P2" placeholder="P2">
+                <span class="fraction-sep">/</span>
+                <input type="number" class="form-control" id="ex2Q2" placeholder="Q2">
+              </div>
+            </div>
+            <textarea class="form-control mt-2" id="ex2Catatan" rows="2" placeholder="Catatan/cara singkat"></textarea>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end">
+          <button class="btn btn-secondary" type="button" id="btnResetForm">Batal</button>
+          <button class="btn btn-primary" type="button" id="saveBtn">Simpan</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">Daftar Materi</h5>
+          <input type="text" class="form-control w-25" id="searchInput" placeholder="Cari materi...">
+        </div>
+
+        <p id="loadingMsg">⏳ Memuat data dari Firebase...</p>
+        <p id="emptyMsg" style="display:none; color:#888;">Tidak ada materi ditemukan.</p>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle" id="materiTable" style="display:none;">
+            <thead class="table-light">
+              <tr>
+                <th>No</th>
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Jenis</th>
+                <th>Contoh Angka</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="materiList"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="logoutModalLabel">Konfirmasi Logout</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">Apakah Anda yakin ingin logout?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger" id="confirmLogoutBtn">Ya, Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="edit_materi.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const sidebarLogout = document.getElementById("sidebarLogout");
+      const logoutModalEl = document.getElementById("logoutModal");
+      const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
+
+      if (!sidebarLogout || !logoutModalEl || !confirmLogoutBtn) return;
+
+      const logoutModal = window.bootstrap ? new bootstrap.Modal(logoutModalEl) : null;
+
+      sidebarLogout.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (logoutModal) {
+          logoutModal.show();
+        } else if (confirm("Apakah Anda yakin ingin logout?")) {
+          prosesLogout();
+        }
+      }, true);
+
+      confirmLogoutBtn.addEventListener("click", prosesLogout);
+
+      async function prosesLogout() {
+        confirmLogoutBtn.disabled = true;
+        confirmLogoutBtn.textContent = "Logout...";
+
+        try {
+          if (window.firebase && firebase.auth) {
+            await firebase.auth().signOut();
+          }
+        } catch (error) {
+          console.warn("Logout Firebase Auth dilewati:", error.message);
+        } finally {
+          localStorage.clear();
+          sessionStorage.clear();
+          window.location.href = "login.html";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

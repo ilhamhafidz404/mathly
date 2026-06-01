@@ -1,0 +1,371 @@
+:root {
+  --bg-1: #86d9ff;
+  --bg-2: #b7f1ff;
+  --bg-3: #fff4ad;
+  --bg-4: #ffd6a8;
+  --primary-1: #4f8bff;
+  --primary-2: #2c6fe8;
+  --primary-soft: #eaf3ff;
+  --input-bg: #fefeff;
+  --input-border: #cfe1ff;
+  --title: #24304a;
+  --text-soft: #607086;
+  --card-shadow: 0 22px 52px rgba(49, 83, 149, 0.22);
+  --chip-blue: #e7f2ff;
+  --chip-green: #e4fff1;
+  --chip-yellow: #fff8d6;
+  --chip-pink: #ffe8ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 14% 14%, rgba(255, 244, 173, 0.95) 0 110px, transparent 112px),
+    radial-gradient(circle at 90% 16%, rgba(255, 214, 168, 0.95) 0 110px, transparent 112px),
+    radial-gradient(circle at 12% 88%, rgba(151, 241, 225, 0.90) 0 120px, transparent 122px),
+    radial-gradient(circle at 86% 84%, rgba(214, 234, 255, 0.92) 0 115px, transparent 117px),
+    linear-gradient(135deg, var(--bg-1) 0%, #abebff 28%, #c8f8ef 58%, #fff1be 100%);
+}
+
+.math-bg-group {
+  position: fixed;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.56);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 8px 20px rgba(43, 88, 165, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.math-bg-left {
+  top: 54px;
+  left: 26px;
+  transform: rotate(-12deg);
+  font-size: clamp(22px, 2.2vw, 34px);
+}
+
+.math-bg-right {
+  right: 28px;
+  bottom: 26px;
+  transform: rotate(8deg);
+  font-size: clamp(22px, 2.1vw, 32px);
+}
+
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  line-height: 1;
+}
+
+.fraction .top,
+.fraction .bottom {
+  display: block;
+  font-size: 0.9em;
+}
+
+.fraction .bar {
+  width: 100%;
+  border-top: 3px solid rgba(255, 255, 255, 0.62);
+  margin: 4px 0 3px;
+}
+
+.login-page,
+.dashboard-body {
+  position: relative;
+  z-index: 1;
+}
+
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-page::before {
+  width: 220px;
+  height: 220px;
+  top: 7%;
+  right: 7%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.58) 0 44%, transparent 45%),
+    conic-gradient(from 90deg, rgba(92, 152, 255, 0.17), rgba(126, 230, 200, 0.15), rgba(255, 209, 106, 0.14), rgba(92, 152, 255, 0.17));
+  box-shadow: 0 14px 38px rgba(75, 117, 181, 0.08);
+}
+
+.login-page::after {
+  width: 170px;
+  height: 170px;
+  left: 7%;
+  bottom: 7%;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.50) 0 40%, transparent 42%),
+    conic-gradient(from 180deg, rgba(255, 176, 109, 0.16), rgba(255, 232, 137, 0.16), rgba(124, 225, 206, 0.16), rgba(255, 176, 109, 0.16));
+  transform: rotate(-18deg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 540px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96)),
+    repeating-linear-gradient(
+      180deg,
+      rgba(120, 170, 255, 0.00),
+      rgba(120, 170, 255, 0.00) 30px,
+      rgba(120, 170, 255, 0.035) 31px,
+      rgba(120, 170, 255, 0.035) 32px
+    );
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  background: linear-gradient(90deg, #ffd356 0%, #ffa95e 24%, #83e6cf 52%, #67a5ff 100%);
+}
+
+.login-card::after {
+  content: "×   ÷   1/4   1/2";
+  position: absolute;
+  right: 28px;
+  bottom: 18px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(79, 139, 255, 0.18);
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  padding-top: 52px !important;
+  padding-bottom: 42px !important;
+}
+
+.login-title {
+  color: var(--title);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.login-title::after {
+  content: "MATHLY Matematika • Kelas 5 SD";
+  display: table;
+  margin: 14px auto 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #256e81;
+  background: linear-gradient(90deg, #e6f7ff, #edfef7);
+  border: 1px solid #bfe9ed;
+  padding: 8px 15px;
+  border-radius: 999px;
+  box-shadow: 0 10px 22px rgba(37, 110, 129, 0.08);
+}
+
+.subtitle-text {
+  color: var(--text-soft) !important;
+}
+
+.math-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.math-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #39506d;
+  border: 1px solid rgba(124, 152, 196, 0.18);
+  box-shadow: 0 8px 18px rgba(60, 100, 170, 0.06);
+}
+
+.math-chip:nth-child(1) { background: var(--chip-yellow); }
+.math-chip:nth-child(2) { background: var(--chip-blue); }
+
+.custom-input {
+  height: 58px;
+  border-radius: 16px;
+  border: 2px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: #334155;
+  box-shadow: none !important;
+}
+
+.custom-input::placeholder {
+  color: #94a3b8;
+}
+
+.custom-input:focus {
+  border-color: #79aaff;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 0.22rem rgba(92, 157, 255, 0.14) !important;
+}
+
+.custom-button {
+  border-radius: 16px;
+  height: 56px;
+  background: linear-gradient(180deg, var(--primary-1) 0%, var(--primary-2) 100%);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 14px 28px rgba(76, 141, 255, 0.24);
+}
+
+.custom-button:hover,
+.custom-button:focus {
+  background: linear-gradient(180deg, #4181f2 0%, #2f66d1 100%);
+}
+
+.signup-text {
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+
+.signup-text a {
+  color: #3c84f6;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  padding: 0;
+}
+
+.toggle-password:hover,
+.toggle-password:focus {
+  color: #3b82f6;
+}
+
+.custom-alert {
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.custom-alert-danger {
+  background: #ffe0e5;
+  border-color: #f8bcc7;
+  color: #8b2f40;
+}
+
+.custom-alert-success {
+  background: #e2fff0;
+  border-color: #bde9d1;
+  color: #18714b;
+}
+
+.dashboard-body {
+  background:
+    radial-gradient(circle at top right, rgba(255, 226, 122, 0.35), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(99, 210, 182, 0.28), transparent 18%),
+    linear-gradient(180deg, #f7fbff 0%, #eef7ff 100%);
+}
+
+.navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  color: #3374e8 !important;
+}
+
+.dashboard-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  box-shadow: 0 14px 30px rgba(35, 62, 117, 0.08);
+  border: 1px solid #e6eefc;
+}
+
+.table {
+  --bs-table-bg: transparent;
+}
+
+@media (max-width: 768px) {
+  .math-bg-left,
+  .math-bg-right {
+    font-size: 22px;
+    opacity: 0.74;
+    gap: 8px;
+  }
+
+  .fraction {
+    min-width: 30px;
+  }
+
+  .fraction .bar {
+    border-top-width: 2px;
+  }
+
+  .login-title {
+    font-size: 1.8rem;
+  }
+
+  .math-strip {
+    gap: 8px;
+  }
+
+  .math-chip {
+    font-size: 0.85rem;
+    padding: 7px 12px;
+  }
+}
+
+.teacher-chip {
+  background: #f4f8ff;
+  color: #244267;
+  border: 1px solid #dbe7f6;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}

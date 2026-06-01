@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nilai Siswa - MATHLY</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #7dd3fc 0%, #d660fa 45%, #3b82f6 100%);
+      color: white;
+      padding: 24px 18px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.22);
+      font-weight: bold;
+    }
+
+    .content {
+      flex: 1;
+      padding: 28px;
+    }
+
+    .topbar {
+      background: white;
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar h3 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .topbar p {
+      margin: 0;
+      font-size: 16px;
+      color: #111;
+    }
+
+    .card-box {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .search-input {
+      max-width: 320px;
+      min-width: 240px;
+    }
+
+    .table-responsive {
+      margin-top: 16px;
+    }
+
+    .table {
+      width: 100%;
+      margin-top: 0;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      background: white;
+    }
+
+    .table thead {
+      background-color: #f2f2f2;
+      color: #333;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+      border: 1px solid #ddd;
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+      background-color: #f9f9f9;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .btn-export {
+      background-color: #198754;
+      border: none;
+      padding: 8px 16px;
+      color: white;
+      font-size: 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-export:hover {
+      background-color: #157347;
+    }
+
+    .loading-text,
+    .empty-text,
+    .error-text {
+      text-align: center;
+      padding: 18px;
+      font-weight: 600;
+    }
+
+    .loading-text {
+      color: #1565c0;
+    }
+
+    .empty-text {
+      color: #555;
+    }
+
+    .error-text {
+      color: #dc3545;
+    }
+
+    .modal-title {
+      color: #26364a;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .content {
+        padding: 18px;
+      }
+
+      .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .search-input {
+        max-width: 100%;
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">📐 MATHLY</div>
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="data_siswa.html">👩‍🎓 Data Siswa</a>
+      <a href="nilai_siswa.html" class="active">📊 Nilai Siswa</a>
+      <a href="kelola_soal.html">📚 Kelola Soal</a>
+      <a href="edit_materi.html">📖 Edit Materi</a>
+      <a href="#" id="sidebarLogout">🚪 Logout</a>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <h3>Nilai Siswa</h3>
+        <p>Daftar nilai siswa yang tersimpan di Firestore.</p>
+      </div>
+
+      <div class="card-box">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <h4 class="toolbar-title">Daftar Nilai</h4>
+            <button type="button" class="btn-export" id="exportPdfBtn">
+              📄 Export PDF
+            </button>
+          </div>
+
+          <input
+            type="text"
+            class="form-control search-input"
+            id="searchInput"
+            placeholder="Cari nama, NISN, kelas, nilai..."
+          >
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped table-hover">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th>NISN</th>
+                <th>Kelas</th>
+                <th>Nilai</th>
+                <th>Tanggal</th>
+              </tr>
+            </thead>
+
+            <tbody id="nilaiTableBody">
+              <tr>
+                <td colspan="6" class="loading-text">Memuat data dari Firestore...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Konfirmasi Logout -->
+  <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="logoutModalLabel">Konfirmasi Logout</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+
+        <div class="modal-body">
+          Apakah Anda yakin ingin logout?
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Batal
+          </button>
+          <button type="button" class="btn btn-danger" id="confirmLogoutBtn">
+            Ya, Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Library Export PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Bootstrap JS harus sebelum script module agar modal bisa dipakai -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBcCwKi4Pzfosamjd-GnIQD3LD_c-JiLig",
+      authDomain: "appmathlyquiz-8b7f2.firebaseapp.com",
+      databaseURL: "https://appmathlyquiz-8b7f2-default-rtdb.firebaseio.com",
+      projectId: "appmathlyquiz-8b7f2",
+      storageBucket: "appmathlyquiz-8b7f2.firebasestorage.app",
+      messagingSenderId: "744552790636",
+      appId: "1:744552790636:web:9712bb6080a47764093649",
+      measurementId: "G-R5CLP64CSG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const tableBody = document.getElementById("nilaiTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+    const sidebarLogout = document.getElementById("sidebarLogout");
+    const logoutModalEl = document.getElementById("logoutModal");
+    const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
+
+    const logoutModal = logoutModalEl && window.bootstrap
+      ? new bootstrap.Modal(logoutModalEl)
+      : null;
+
+    let semuaNilai = [];
+    let dataTampil = [];
+
+    function aman(value) {
+      if (value === undefined || value === null || value === "") {
+        return "-";
+      }
+
+      return String(value);
+    }
+
+    function escapeHtml(value) {
+      return aman(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function ambilKelas(item) {
+      for (const key in item) {
+        const keyBersih = key.trim().toLowerCase();
+
+        if (keyBersih === "kelas") {
+          return aman(item[key]);
+        }
+      }
+
+      return "-";
+    }
+
+    function formatTanggal(value) {
+      if (!value) {
+        return "-";
+      }
+
+      if (typeof value === "object" && typeof value.toDate === "function") {
+        const date = value.toDate();
+        return date.toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      const parsed = Date.parse(value);
+      if (!Number.isNaN(parsed)) {
+        return new Date(parsed).toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      return String(value);
+    }
+
+    function ambilWaktuUrut(item) {
+      if (item.createdAt && typeof item.createdAt.toMillis === "function") {
+        return item.createdAt.toMillis();
+      }
+
+      if (item.waktu && typeof item.waktu.toMillis === "function") {
+        return item.waktu.toMillis();
+      }
+
+      if (item.tanggal && typeof item.tanggal.toMillis === "function") {
+        return item.tanggal.toMillis();
+      }
+
+      if (item.tanggal) {
+        const parsed = Date.parse(item.tanggal);
+        return Number.isNaN(parsed) ? 0 : parsed;
+      }
+
+      return 0;
+    }
+
+    function ambilNilaiUrut(item) {
+      const nilai = Number(String(item.nilai || "0").replace(",", "."));
+      return Number.isNaN(nilai) ? 0 : nilai;
+    }
+
+    function urutkanNilaiTertinggi(data) {
+      return [...data].sort((a, b) => {
+        const urutNilai = ambilNilaiUrut(b) - ambilNilaiUrut(a);
+
+        if (urutNilai !== 0) {
+          return urutNilai;
+        }
+
+        return ambilWaktuUrut(b) - ambilWaktuUrut(a);
+      });
+    }
+
+    function tampilkanDataKosong() {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="6" class="empty-text">
+            Belum ada data nilai siswa.
+          </td>
+        </tr>
+      `;
+    }
+
+    function tampilkanError(error) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="6" class="error-text">
+            Gagal mengambil data Firestore: ${escapeHtml(error.message)}
+          </td>
+        </tr>
+      `;
+    }
+
+    function filterData() {
+      const keyword = searchInput.value.toLowerCase().trim();
+
+      if (!keyword) {
+        dataTampil = urutkanNilaiTertinggi(semuaNilai);
+      } else {
+        const hasilFilter = semuaNilai.filter((item) => {
+          const gabungan = [
+            aman(item.nama),
+            aman(item.nisn),
+            ambilKelas(item),
+            aman(item.nilai),
+            formatTanggal(item.tanggal || item.createdAt || item.waktu)
+          ].join(" ").toLowerCase();
+
+          return gabungan.includes(keyword);
+        });
+
+        dataTampil = urutkanNilaiTertinggi(hasilFilter);
+      }
+
+      renderTable(dataTampil);
+    }
+
+    function renderTable(dataNilai) {
+      tableBody.innerHTML = "";
+
+      if (dataNilai.length === 0) {
+        tampilkanDataKosong();
+        return;
+      }
+
+      dataNilai.forEach((item, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${escapeHtml(item.nama)}</td>
+          <td>${escapeHtml(item.nisn)}</td>
+          <td>${escapeHtml(ambilKelas(item))}</td>
+          <td>${escapeHtml(item.nilai)}</td>
+          <td>${escapeHtml(formatTanggal(item.tanggal || item.createdAt || item.waktu))}</td>
+        `;
+
+        tableBody.appendChild(row);
+      });
+    }
+
+    function exportPDF() {
+      if (!dataTampil.length) {
+        alert("Tidak ada data yang bisa diexport.");
+        return;
+      }
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Library PDF belum berhasil dimuat. Periksa koneksi internet.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("landscape", "mm", "a4");
+
+      const tanggalExport = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+
+      pdf.setFontSize(16);
+      pdf.text("Laporan Nilai Siswa - MATHLY", 14, 15);
+
+      pdf.setFontSize(10);
+      pdf.text(`Tanggal Export: ${tanggalExport}`, 14, 22);
+
+      const rows = dataTampil.map((item, index) => [
+        index + 1,
+        aman(item.nama),
+        aman(item.nisn),
+        ambilKelas(item),
+        aman(item.nilai),
+        formatTanggal(item.tanggal || item.createdAt || item.waktu)
+      ]);
+
+      pdf.autoTable({
+        startY: 30,
+        head: [["No", "Nama Siswa", "NISN", "Kelas", "Nilai", "Tanggal"]],
+        body: rows,
+        styles: {
+          fontSize: 9,
+          cellPadding: 3
+        },
+        headStyles: {
+          fillColor: [33, 150, 243],
+          textColor: 255
+        },
+        columnStyles: {
+          0: { cellWidth: 12 },
+          1: { cellWidth: 70 },
+          2: { cellWidth: 42 },
+          3: { cellWidth: 45 },
+          4: { cellWidth: 25 },
+          5: { cellWidth: 40 }
+        }
+      });
+
+      pdf.save(`nilai-siswa-${new Date().toISOString().slice(0, 10)}.pdf`);
+    }
+
+    async function logout() {
+      try {
+        await signOut(auth);
+      } catch (error) {
+        console.warn("Logout Firebase Auth dilewati:", error.message);
+      } finally {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = "login.html";
+      }
+    }
+
+    searchInput.addEventListener("input", filterData);
+    exportPdfBtn.addEventListener("click", exportPDF);
+
+    sidebarLogout.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      if (logoutModal) {
+        logoutModal.show();
+      } else {
+        const yakin = confirm("Apakah Anda yakin ingin logout?");
+        if (yakin) logout();
+      }
+    });
+
+    confirmLogoutBtn.addEventListener("click", logout);
+
+    onSnapshot(
+      collection(db, "hasil_quiz"),
+      (snapshot) => {
+        semuaNilai = snapshot.docs.map((document) => {
+          return {
+            id: document.id,
+            ...document.data()
+          };
+        });
+
+        semuaNilai = urutkanNilaiTertinggi(semuaNilai);
+        filterData();
+      },
+      (error) => {
+        tampilkanError(error);
+      }
+    );
+  </script>
+</body>
+</html>
